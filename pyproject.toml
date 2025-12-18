@@ -1,0 +1,17 @@
+[tool.poetry]
+name = "data_ecology_proj"
+version = "0.1.0"
+description = "Data Ecology project"
+authors = ["Your Name <you@example.com>"]
+
+[tool.poetry.dependencies]
+python = ">=3.10,<3.15"
+aiogram = "^3.23.0"
+PyYAML = "^6.0.3"
+trafilatura = "^2.0.0"
+
+[tool.poetry.dev-dependencies]
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
