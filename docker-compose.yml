@@ -1,0 +1,33 @@
+services:
+  redis:
+    image: redis:7-alpine
+    restart: always
+    command: redis-server --save 20 1 --loglevel warning --requirepass ${REDIS_PASSWORD}
+    volumes:
+      - cache:/data
+    networks:
+      - bot_net
+
+  bot:
+    build:
+      context: .
+      dockerfile: dockerfiles/Bot.Dockerfile
+    env_file:
+      - .env.dev
+    environment:
+      BOT_TOKEN: ${BOT_TOKEN}
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+    depends_on:
+      - redis
+    networks:
+      - bot_net
+
+volumes:
+  cache:
+
+networks:
+  bot_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.50.0.0/16
