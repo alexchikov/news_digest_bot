@@ -1,39 +1,32 @@
-from yaml import safe_load, YAMLError
 from pydantic import BaseModel, Field
+from pydantic_settings import BaseSettings
 import os
 
 
 class BotConfig(BaseModel):
-    bot_token: str = Field(default_factory=lambda: os.environ["BOT_TOKEN"])
+    token: str = os.environ["BOT_TOKEN"]
 
 
-class DBConfig(BaseModel):
+class LinkConfig(BaseModel):
+    bbc: str
+    meduza: str
+    lenta: str
+    mt: str
+
+
+class RedisConfig(BaseModel):
     user: str
     host: str
-    port: int = Field(le=0, ge=65535)
+    port: int = Field(ge=0, le=65535)
     password: str
 
 
-class PostgresConfig(DBConfig):
-    pass
-
-
-class RedisConfig(DBConfig):
-    pass
-
-
-class Config(BaseModel):
+class Config(BaseSettings):
     bot: BotConfig
-    pg: PostgresConfig
     redis: RedisConfig
+    links: LinkConfig
 
-    @classmethod
-    def load(cls, path: str = "config.yaml"):
-        try:
-            file = open(path, "r")
-            data = safe_load(file)
-        except FileNotFoundError:
-            raise RuntimeError(f"Config file not found {path}")
-        except YAMLError:
-            raise RuntimeError("Wrong config")
-        return cls.model_validate(data)
+    model_config = {
+        "env_file": ".env.dev",
+        "env_nested_delimiter": "_",
+    }
