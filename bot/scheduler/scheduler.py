@@ -55,7 +55,7 @@ async def send_news_job(user_id: int, sources: list[str]):
     aps_logger.debug(f"[JOB] Running for user {user_id} at {now}")
 
     try:
-        summary = await summarize_user_news(sources, top_n=10)
+        summary = await summarize_user_news(sources, top_n=5)
         if not summary:
             await bot.send_message(user_id, "Сегодня нет новых новостей.")
             return
