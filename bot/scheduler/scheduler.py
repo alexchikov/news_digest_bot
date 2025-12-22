@@ -1,6 +1,7 @@
 from apscheduler.triggers.cron import CronTrigger
 from bot.utils.bot_instance import bot
 from bot.summarizer.summarizer import summarize_user_news
+from bot.utils.summary import strip_p_tags
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
 from apscheduler.jobstores.redis import RedisJobStore
 from zoneinfo import ZoneInfo
@@ -64,7 +65,7 @@ async def send_news_job(user_id: int, sources: list[str]):
 
         for news in summary:
             title = html.escape(news["title"])
-            summary_text = html.escape(news.get("summary", ""))
+            summary_text = strip_p_tags(html.escape(news.get("summary", "")))
             link = html.escape(news.get("link", ""))
 
             news_list_text += (
