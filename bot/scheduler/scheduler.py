@@ -7,6 +7,7 @@ from zoneinfo import ZoneInfo
 from bot.cfg.config import Config
 from datetime import datetime
 import logging
+import html
 
 
 logging.basicConfig()
@@ -60,8 +61,17 @@ async def send_news_job(user_id: int, sources: list[str]):
             return
 
         news_list_text = "<b>Последние новости за сутки</b>:\n"
+
         for news in summary:
-            news_list_text += f"    &#8226; <b>{news['title']}</b>. {news.get('summary', '')}\n    {news.get('link', '')}\n"
+            title = html.escape(news["title"])
+            summary_text = html.escape(news.get("summary", ""))
+            link = html.escape(news.get("link", ""))
+
+            news_list_text += (
+                f"\n• <b>{title}</b>\n"
+                f"{summary_text}\n"
+                f"<a href=\"{link}\">Ссылка</a>\n"
+            )
 
         await bot.send_message(user_id, news_list_text, parse_mode="html", disable_web_page_preview=True)
 
