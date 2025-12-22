@@ -120,9 +120,9 @@ async def handle_time_change(callback: CallbackQuery, state: FSMContext):
         case "minus_hour":
             current_time -= 60
         case "minus_minute":
-            current_time -= 1
+            current_time -= 10
         case "plus_minute":
-            current_time += 1
+            current_time += 10
         case "plus_hour":
             current_time += 60
 
